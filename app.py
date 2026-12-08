@@ -10,7 +10,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Header utama
 st.caption("MODUL SISTEM REKOMENDASI • HALAMAN DASAR")
 st.title("Sistem Rekomendasi")
 st.markdown(
@@ -20,7 +19,6 @@ st.markdown(
 
 st.divider()
 
-# Sidebar untuk pengaturan & status environment
 with st.sidebar:
     st.header("Pengaturan")
     top_n = st.slider("Jumlah rekomendasi", min_value=1, max_value=15, value=5)
@@ -33,7 +31,6 @@ with st.sidebar:
     st.subheader("Status Sistem")
     st.info("Dataset belum dimuat. Mode pratinjau antarmuka aktif.")
 
-# Area utama: Form input di dalam container berbingkai
 with st.container(border=True):
     st.subheader("Pencarian & Preferensi")
     col_input, col_kategori = st.columns([2.5, 1])
@@ -53,13 +50,11 @@ with st.container(border=True):
 
 st.markdown("")
 
-# Ringkasan metrik singkat
 m1, m2, m3 = st.columns(3)
 m1.metric("Status Modul", "Siap Uji")
 m2.metric("Target Tampilan", f"{top_n} Item")
 m3.metric("Min. Relevansi", f"{min_score:.1f}")
 
-# Area pratinjau hasil
 st.subheader("Hasil & Pratinjau")
 
 if submitted:
